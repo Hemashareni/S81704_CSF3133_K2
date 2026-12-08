@@ -1,0 +1,545 @@
+/* =========================================
+   Theme Variables & Base Reset
+   ========================================= */
+:root {
+  --bg-page: #090d1f;
+  --bg-surface: #121836;
+  --bg-card: rgba(24, 32, 68, 0.85);
+  --primary-blue: #2563eb;
+  --electric-blue: #38bdf8;
+  --deep-purple: #6d28d9;
+  --neon-purple: #a855f7;
+  --text-light: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border-glow: rgba(168, 85, 247, 0.35);
+  --sidebar-width: 210px;
+  --radius: 14px;
+  --transition: 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   3. Side Navigation Bar
+   ========================================= */
+.side-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: linear-gradient(180deg, #0d1330 0%, #1c1138 100%);
+  border-right: 1px solid var(--border-glow);
+  padding: 2rem 1rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-brand {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-blue), var(--neon-purple));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+}
+
+.side-nav ul {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-light);
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(168, 85, 247, 0.35));
+  border-left: 3px solid var(--neon-purple);
+}
+
+/* =========================================
+   Main Content & Shared Section Styling
+   ========================================= */
+.main-content {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+}
+
+.section-box {
+  max-width: 980px;
+  margin: 3.5rem auto;
+  padding: 2.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--electric-blue), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.4rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-blue), var(--deep-purple), var(--neon-purple));
+  color: var(--text-light);
+  box-shadow: 0 6px 20px rgba(109, 40, 217, 0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(168, 85, 247, 0.6);
+}
+
+.btn-secondary {
+  margin-top: 1rem;
+  background: transparent;
+  color: var(--electric-blue);
+  border: 1px solid var(--electric-blue);
+}
+
+.btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.full-width {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* =========================================
+   1. Transparent Image Text (Hero)
+   ========================================= */
+.hero-section {
+  min-height: 78vh;
+  background: url("https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=80")
+    center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.hero-overlay {
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: var(--radius);
+  /* Semi-transparent blue-purple glass panel over background image */
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 66, 0.72),
+    rgba(76, 29, 149, 0.68)
+  );
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-kicker {
+  font-size: 0.85rem;
+  letter-spacing: 2.5px;
+  color: var(--electric-blue);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.hero-tagline {
+  font-size: 1.15rem;
+  color: #e2e8f0;
+  margin-bottom: 1.8rem;
+}
+
+/* =========================================
+   4. Automatic Slideshow (Compact)
+   ========================================= */
+.slideshow-container {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 540px;
+  max-height: 240px;
+  margin: 0 auto;
+}
+
+.slide {
+  display: none;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.7rem 1.1rem;
+  background: linear-gradient(transparent, rgba(9, 13, 31, 0.9));
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* =========================================
+   5. Profile Card (Compact Avatar)
+   ========================================= */
+.profile-card {
+  max-width: 380px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 1.75rem 1.5rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--neon-purple);
+  margin-bottom: 0.9rem;
+}
+
+.profile-name {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.profile-role {
+  color: var(--electric-blue);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
+.profile-bio {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.4rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-light);
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background: linear-gradient(135deg, var(--primary-blue), var(--neon-purple));
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   6. Progress Bar
+   ========================================= */
+.progress-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.progress-item {
+  margin-bottom: 1.4rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.progress-percent {
+  color: var(--electric-blue);
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background-color: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--neon-purple));
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   7. Collapsible Section
+   ========================================= */
+.collapsible-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.collapsible-btn {
+  width: 100%;
+  background: #1b244d;
+  color: var(--text-light);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.collapsible-btn:hover,
+.collapsible-btn.active {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(109, 40, 217, 0.45));
+}
+
+.collapsible-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  background: rgba(15, 23, 42, 0.75);
+  border-radius: 0 0 10px 10px;
+  padding: 0 1.25rem;
+}
+
+.collapsible-content p {
+  color: var(--text-muted);
+  padding: 0.9rem 0;
+}
+
+/* =========================================
+   2. Form on Image
+   ========================================= */
+.form-image-section {
+  margin-top: 3.5rem;
+  min-height: 560px;
+  background: url("https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1400&q=80")
+    center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.form-overlay {
+  width: 100%;
+  max-width: 460px;
+}
+
+.signup-card {
+  background: rgba(13, 19, 48, 0.88);
+  backdrop-filter: blur(8px);
+  padding: 2.2rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.signup-card h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.form-subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.4rem;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #e2e8f0;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+
+.form-feedback {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--electric-blue);
+  min-height: 1.2rem;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 1.8rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+/* =========================================
+   Responsive Breakpoints (Mobile & Tablet)
+   ========================================= */
+@media (max-width: 820px) {
+  .side-nav {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-glow);
+  }
+
+  .nav-brand {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .side-nav ul {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.35rem;
+    width: auto;
+  }
+
+  .nav-link {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    border-left: none !important;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .section-box {
+    margin: 2rem 1rem;
+    padding: 1.5rem;
+  }
+
+  .slide img {
+    height: 180px;
+  }
+}
