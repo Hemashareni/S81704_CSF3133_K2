@@ -1,444 +1,252 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Hema Vibezz | Creative Music Studio</title>
-
-    <link rel="stylesheet" href="styles.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hema Vibezz | Music, Lyrics & Creative Studio</title>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Font Awesome for Profile Card Social Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
 </head>
-
 <body>
-
-<!-- SIDE NAVIGATION -->
-<nav class="side-nav">
-
-    <!-- LOGO -->
-    <div class="logo">
-        H<span>V</span><small>.</small>
-    </div>
-
-    <!-- MENU HEADING -->
-    <div class="nav-heading">MENU</div>
-
-    <!-- NAVIGATION LINKS -->
+  <!-- 3. Side Navigation Bar -->
+  <nav class="side-nav" aria-label="Section Navigation">
+    <div class="nav-brand">HV</div>
     <ul>
-
-        <li>
-            <a href="#hero" class="nav-link active">
-                <i class="fas fa-house"></i>
-                <span>Home</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="#showcase" class="nav-link">
-                <i class="fas fa-images"></i>
-                <span>Showcase</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="#profile" class="nav-link">
-                <i class="fas fa-user-astronaut"></i>
-                <span>Profile</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="#progress" class="nav-link">
-                <i class="fas fa-chart-simple"></i>
-                <span>Progress</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="#faq" class="nav-link">
-                <i class="fas fa-circle-question"></i>
-                <span>FAQ</span>
-            </a>
-        </li>
-
-        <li>
-            <a href="#join" class="nav-link">
-                <i class="fas fa-paper-plane"></i>
-                <span>Join Us</span>
-            </a>
-        </li>
-
+      <li><a href="#hero" class="nav-link active">Home</a></li>
+      <li><a href="#slideshow" class="nav-link">Showcase</a></li>
+      <li><a href="#profile" class="nav-link">Profile</a></li>
+      <li><a href="#progress" class="nav-link">Progress</a></li>
+      <li><a href="#faq" class="nav-link">FAQ</a></li>
+      <li><a href="#join" class="nav-link">Join Us</a></li>
     </ul>
+  </nav>
 
-    <!-- SIDEBAR FOOTER -->
-    <div class="nav-bottom">
-
-        <div class="music-indicator">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-        <p>CREATE YOUR VIBE</p>
-
-        <small>EST. 2026 · HEMA VIBEZZ</small>
-
-    </div>
-
-</nav>
-<!-- MAIN CONTENT -->
-<main class="main-content">
-
-    <!-- HERO SECTION -->
+  <!-- Main Content Wrapper -->
+  <div class="main-content">
+    <!-- 1. Transparent Image Text (Hero Section) -->
     <header id="hero" class="hero-section">
-
-        <div class="hero-content">
-
-            <span class="hero-label">WELCOME TO MY CREATIVE WORLD</span>
-
-            <h1>Hema <span>Vibezz</span></h1>
-
-            <h2>Music. Creativity. Emotions.</h2>
-
-            <p>
-                A creative space where melodies meet emotions,
-                lyrics tell stories and every moment becomes inspiration.
-            </p>
-
-            <a href="#showcase" class="btn-primary">
-                Explore My World <i class="fas fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-        <div class="hero-decoration">
-            <i class="fas fa-music"></i>
-        </div>
-
-        <div class="hero-bottom">
-            <span>01 — CREATIVE MUSIC STUDIO</span>
-            <span>LET THE MUSIC SPEAK</span>
-        </div>
-
+      <div class="hero-overlay">
+        <p class="hero-kicker">CREATIVE MUSIC &amp; SONGWRITING HUB</p>
+        <h1 class="hero-title">Hema Vibezz</h1>
+        <p class="hero-tagline">
+          Crafting melodies, honest lyrics, and late-night acoustic stories in blue and purple hues.
+        </p>
+        <a href="#slideshow" class="btn-primary">Explore Showcase</a>
+      </div>
     </header>
 
+    <!-- 4. Automatic Slideshow Section -->
+    <section id="slideshow" class="section-box">
+      <div class="section-header">
+        <h2>Creative Showcase</h2>
+        <p>Highlights from songwriting sessions, studio moods, and live acoustic moments.</p>
+      </div>
 
-    <!-- SHOWCASE SECTION -->
-    <section id="showcase" class="section-box">
-
-        <div class="section-header">
-            <span class="section-label">MY CREATIVE JOURNEY</span>
-            <h2>Creative Showcase</h2>
-            <p>Explore my musical inspiration and creative moments.</p>
+      <div class="slideshow-container">
+        <div class="slide fade">
+          <img
+            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80"
+            alt="Acoustic guitar and songwriting notebook"
+          />
+          <div class="slide-caption">Acoustic Drafts &amp; Lyric Notebooks</div>
         </div>
 
-        <div class="slideshow-container">
-
-            <div class="slide fade">
-                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200"
-                alt="Acoustic guitar and music notebook">
-
-                <div class="slide-caption">
-                    <h3>Acoustic Moments</h3>
-                    <p>Turning emotions into beautiful melodies.</p>
-                </div>
-            </div>
-
-            <div class="slide fade">
-                <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1200"
-                alt="Music recording studio">
-
-                <div class="slide-caption">
-                    <h3>Studio Creativity</h3>
-                    <p>Creating new sounds and musical experiences.</p>
-                </div>
-            </div>
-
-            <div class="slide fade">
-                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1200"
-                alt="Live music performance">
-
-                <div class="slide-caption">
-                    <h3>Live Music Energy</h3>
-                    <p>Where passion meets performance.</p>
-                </div>
-            </div>
-
+        <div class="slide fade">
+          <img
+            src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80"
+            alt="Music production studio console in moody lighting"
+          />
+          <div class="slide-caption">Late-Night Melody &amp; Arrangement Sessions</div>
         </div>
 
-        <div class="dots-container">
-            <button class="dot active" aria-label="Slide 1"></button>
-            <button class="dot" aria-label="Slide 2"></button>
-            <button class="dot" aria-label="Slide 3"></button>
+        <div class="slide fade">
+          <img
+            src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80"
+            alt="DJ and live performance stage lights"
+          />
+          <div class="slide-caption">Stage Energy &amp; Soundscapes</div>
         </div>
+      </div>
 
+      <div class="dots-container" aria-label="Slide indicators">
+        <span class="dot" onclick="jumpToSlide(0)"></span>
+        <span class="dot" onclick="jumpToSlide(1)"></span>
+        <span class="dot" onclick="jumpToSlide(2)"></span>
+      </div>
     </section>
 
-
-    <!-- PROFILE SECTION -->
+    <!-- 5. Profile Card Section -->
     <section id="profile" class="section-box">
-
-        <div class="section-header">
-            <span class="section-label">GET TO KNOW ME</span>
-            <h2>Artist Profile</h2>
-            <p>Meet the person behind the music and creativity.</p>
-        </div>
-
-        <div class="profile-card">
-
-            <div class="profile-image">
-                <img src="creatorprofile.jpeg" alt="Hema Vibezz profile picture">
-            </div>
-
-            <h3>Hema Vibezz</h3>
-
-            <span class="profile-role">
-                Songwriter • Vocalist • Creative Storyteller
-            </span>
-
-            <p>
-                I enjoy expressing emotions through music,
-                writing meaningful lyrics and exploring creativity.
-                Everyday experiences, badminton and midnight thoughts
-                inspire my ideas and imagination.
-            </p>
-
-            <div class="social-links">
-
-                <a href="https://instagram.com"
-                target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-
-                <a href="https://youtube.com/@hemavibezz"
-                target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                    <i class="fab fa-youtube"></i>
-                </a>
-
-                <a href="https://spotify.com"
-                target="_blank" rel="noopener noreferrer" aria-label="Spotify">
-                    <i class="fab fa-spotify"></i>
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROGRESS SECTION -->
-    <section id="progress" class="section-box">
-
-        <div class="section-header">
-            <span class="section-label">MY ACHIEVEMENTS</span>
-            <h2>Creative Progress</h2>
-            <p>Tracking my current skills and creative milestones.</p>
-        </div>
-
-        <div class="progress-wrapper">
-
-            <div class="progress-item">
-                <div class="progress-label">
-                    <span>Debut EP Production</span>
-                    <span>78%</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" data-target="78"></div>
-                </div>
-            </div>
-
-            <div class="progress-item">
-                <div class="progress-label">
-                    <span>Lyric Writing</span>
-                    <span>90%</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" data-target="90"></div>
-                </div>
-            </div>
-
-            <div class="progress-item">
-                <div class="progress-label">
-                    <span>Melody Creation</span>
-                    <span>85%</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" data-target="85"></div>
-                </div>
-            </div>
-
-            <div class="progress-item">
-                <div class="progress-label">
-                    <span>Front-End Web Design</span>
-                    <span>85%</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" data-target="85"></div>
-                </div>
-            </div>
-
-            <button id="replay-progress-btn" class="btn-secondary">
-                <i class="fas fa-rotate-right"></i> Replay Animation
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- FAQ SECTION -->
-    <section id="faq" class="section-box">
-
-        <div class="section-header">
-            <span class="section-label">GOT QUESTIONS?</span>
-            <h2>Frequently Asked Questions</h2>
-            <p>Find out more about my music and creative journey.</p>
-        </div>
-
-        <div class="faq-list">
-
-            <div class="faq-item">
-
-                <button class="faq-question" aria-expanded="false">
-                    How do you start writing a new song?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                        I usually begin with a topic or feeling that inspires me.
-                        Then I create a melody, write lyrics and develop
-                        a catchy chorus that connects with listeners.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="faq-item">
-
-                <button class="faq-question" aria-expanded="false">
-                    Can people collaborate with you?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                        Yes! I welcome creative ideas, demo beats and songwriting
-                        collaborations. You can contact me through the
-                        sign-up form below.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="faq-item">
-
-                <button class="faq-question" aria-expanded="false">
-                    What inspires your creativity?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                        My creativity comes from my feelings, personal experiences, imagination, and music.
-                        Sometimes, even small things in everyday life inspire me to create something new and meaningful.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="faq-item">
-
-                <button class="faq-question" aria-expanded="false">
-                    Why did you choose blue and purple?
-                    <span>+</span>
-                </button>
-
-                <div class="faq-answer">
-                    <p>
-                       I chose blue and purple because blue represents peace and calmness, while purple
-                        represents creativity and imagination. These colours reflect my personality and artistic style.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- SIGN UP SECTION -->
-    <section id="join" class="join-section">
-
-        <div class="signup-card">
-
-            <span class="section-label">BE PART OF MY JOURNEY</span>
-
-            <h2>Join The Vibezz Circle</h2>
-
-            <p>
-                Sign up to receive music updates,
-                creative news and collaboration opportunities.
-            </p>
-
-            <form id="signup-form" novalidate>
-
-                <label for="full-name">Full Name</label>
-                <input type="text" id="full-name"
-                placeholder="Enter your full name" required>
-
-                <label for="email">Email Address</label>
-                <input type="email" id="email"
-                placeholder="Enter your email" required>
-
-                <label for="interest">Favorite Music Style</label>
-
-                <select id="interest">
-                    <option>Acoustic & Indie</option>
-                    <option>Synth & Chill Pop</option>
-                    <option>Songwriting & Lyrics</option>
-                    <option>Music Collaboration</option>
-                </select>
-
-                <button type="submit" class="btn-primary full-width">
-                    Sign Up <i class="fas fa-paper-plane"></i>
-                </button>
-
-                <p id="form-message" role="status" aria-live="polite"></p>
-
-            </form>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-        <h3>HEMA <span>VIBEZZ</span></h3>
-
-        <p>Music is the language of the heart.</p>
-
-        <p class="copyright">
-            © 2026 Hema Vibezz. All Rights Reserved.
+      <div class="section-header">
+        <h2>Artist &amp; Creator Profile</h2>
+        <p>Meet the voice behind the melodies and lyrics.</p>
+      </div>
+
+      <div class="profile-card">
+        <img
+          src="creatorprofile.jpeg"
+          alt="Hema Vibezz profile portrait"
+          class="profile-avatar"
+        />
+        <h3 class="profile-name">Hema Vibezz</h3>
+        <p class="profile-role">Songwriter • Vocalist • Creative Storyteller</p>
+        <p class="profile-bio">
+          Turning everyday emotions, badminton court energy, and quiet midnight thoughts into
+          relatable hooks and atmospheric tracks.
         </p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://youtube.com/@hemavibezz?si=u1z4rf4rpEo1iaBA" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+            <i class="fa-brands fa-spotify"></i>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
+    </section>
 
+    <!-- 6. Progress Bar Section -->
+    <section id="progress" class="section-box">
+      <div class="section-header">
+        <h2>EP &amp; Skill Progress</h2>
+        <p>Tracking current songwriting milestones and creative skills.</p>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-item">
+          <div class="progress-label">
+            <span>Debut EP Production</span>
+            <span class="progress-percent" data-target="78">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-target="78"></div>
+          </div>
+        </div>
+
+        <div class="progress-item">
+          <div class="progress-label">
+            <span>Lyric Writing &amp; Hooks</span>
+            <span class="progress-percent" data-target="90">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-target="90"></div>
+          </div>
+        </div>
+
+        <div class="progress-item">
+          <div class="progress-label">
+            <span>Front-End Web Design</span>
+            <span class="progress-percent" data-target="85">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-target="85"></div>
+          </div>
+        </div>
+
+        <button type="button" id="replay-progress-btn" class="btn-secondary">
+          Replay Progress Animation
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. Collapsible Section (FAQs) -->
+    <section id="faq" class="section-box">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Click any question below to expand or collapse the answer.</p>
+      </div>
+
+      <div class="collapsible-list">
+        <div class="collapsible-item">
+          <button type="button" class="collapsible-btn" aria-expanded="false">
+            <span>How do you start writing a new song?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="collapsible-content">
+            <p>
+              Most ideas start as a single voice memo hummed while walking or a short line jotted
+              down when a mood hits—then I build chords and verses around that core feeling.
+            </p>
+          </div>
+        </div>
+
+        <div class="collapsible-item">
+          <button type="button" class="collapsible-btn" aria-expanded="false">
+            <span>Can collaborators submit demo beats or lyrics?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="collapsible-content">
+            <p>
+              Yes! Use the sign-up form below to join the creator list and share details about
+              your musical style or project ideas.
+            </p>
+          </div>
+        </div>
+
+        <div class="collapsible-item">
+          <button type="button" class="collapsible-btn" aria-expanded="false">
+            <span>Why blue and purple as the main theme colors?</span>
+            <span class="icon">+</span>
+          </button>
+          <div class="collapsible-content">
+            <p>
+              Deep blue brings calm focus and clarity, while vibrant purple adds creative spark and
+              dreamy late-night atmosphere.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Form on Image Section -->
+    <section id="join" class="form-image-section">
+      <div class="form-overlay">
+        <form id="signup-form" class="signup-card" novalidate>
+          <h2>Join the Vibezz Circle</h2>
+          <p class="form-subtitle">Get early song snippets, studio updates, and collab invites.</p>
+
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" name="fullName" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="interest">Favorite Vibe</label>
+            <select id="interest" name="interest">
+              <option value="Acoustic & Indie">Acoustic &amp; Indie</option>
+              <option value="Synth & Chill Pop">Synth &amp; Chill Pop</option>
+              <option value="Songwriting & Lyrics">Songwriting &amp; Lyrics</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary full-width">Sign Up</button>
+          <p id="form-message" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Hema Vibezz.</p>
     </footer>
+  </div>
 
-</main>
-
-<script src="script.js"></script>
-
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
 </body>
 </html>
