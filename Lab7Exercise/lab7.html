@@ -11,57 +11,78 @@
   />
 </head>
 <body>
-  <!-- Scroll Reading Meter -->
-  <div class="scroll-meter" aria-hidden="true">
-    <div id="scroll-meter-fill" class="scroll-meter-fill"></div>
-  </div>
-
-  <!-- Side Navigation Bar -->
-  <nav class="side-nav" aria-label="Section Navigation">
-    <div class="nav-top">
-      <div class="nav-brand" aria-hidden="true">HV</div>
-      <div class="nav-studio-tag">
-        <span class="pulse-dot"></span>
-        <span>STUDIO MODE</span>
+  <!-- Colorful Side Navigation Bar -->
+  <aside class="side-nav" aria-label="Side Navigation">
+    <div class="side-brand-box">
+      <div class="side-logo" aria-hidden="true">HV</div>
+      <div>
+        <div class="side-title">Hema Vibezz</div>
+        <div class="side-sub">Blue &amp; Purple Studio</div>
       </div>
     </div>
 
-    <ul class="nav-list">
-      <li><a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
-      <li><a href="#slideshow" class="nav-link"><i class="fa-solid fa-sliders"></i><span>Showcase</span></a></li>
-      <li><a href="#profile" class="nav-link"><i class="fa-solid fa-user-astronaut"></i><span>Profile</span></a></li>
-      <li><a href="#progress" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Progress</span></a></li>
-      <li><a href="#faq" class="nav-link"><i class="fa-solid fa-circle-question"></i><span>FAQ</span></a></li>
-      <li><a href="#join" class="nav-link"><i class="fa-solid fa-bolt"></i><span>Join Us</span></a></li>
+    <ul class="side-menu">
+      <li>
+        <a href="#hero" class="nav-link active">
+          <span class="nav-dot dot-blue"></span>
+          <span>Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="#slideshow" class="nav-link">
+          <span class="nav-dot dot-cyan"></span>
+          <span>Showcase</span>
+        </a>
+      </li>
+      <li>
+        <a href="#profile" class="nav-link">
+          <span class="nav-dot dot-violet"></span>
+          <span>Profile</span>
+        </a>
+      </li>
+      <li>
+        <a href="#progress" class="nav-link">
+          <span class="nav-dot dot-magenta"></span>
+          <span>Progress</span>
+        </a>
+      </li>
+      <li>
+        <a href="#faq" class="nav-link">
+          <span class="nav-dot dot-indigo"></span>
+          <span>FAQ</span>
+        </a>
+      </li>
+      <li>
+        <a href="#join" class="nav-link">
+          <span class="nav-dot dot-pink"></span>
+          <span>Join Us</span>
+        </a>
+      </li>
     </ul>
 
-    <div class="nav-footer-note">
-      <span>EP Milestone</span>
-      <strong id="nav-ep-readout">78%</strong>
+    <div class="side-status-card">
+      <span class="side-status-label">EP Progress</span>
+      <span class="side-status-value">78%</span>
     </div>
-  </nav>
+  </aside>
 
   <!-- Main Content Wrapper -->
   <div class="main-content">
-    <!-- Hero Section with Transparent Overlay -->
+    <!-- Hero Section with Transparent Overlay Text -->
     <header id="hero" class="hero-section">
       <div class="hero-overlay">
         <p class="hero-kicker">CREATIVE MUSIC &amp; SONGWRITING HUB</p>
         <h1 class="hero-title">Hema Vibezz</h1>
         <p class="hero-tagline">
-          Crafting melodies, honest lyrics, and late-night acoustic stories in electric blue and ultraviolet hues.
+          Crafting melodies, honest lyrics, and late-night acoustic stories in blue and purple hues.
         </p>
-        <div class="hero-actions">
-          <a href="#progress" class="btn-primary">Track EP Progress</a>
-          <a href="#slideshow" class="btn-ghost">Explore Showcase</a>
-        </div>
+        <a href="#progress" class="btn-primary">See Progress</a>
       </div>
     </header>
 
     <!-- Automatic Slideshow Section -->
     <section id="slideshow" class="section-box">
       <div class="section-header">
-        <span class="section-tag">VISUAL LOG</span>
         <h2>Creative Showcase</h2>
         <p>Highlights from songwriting sessions, studio moods, and live acoustic moments.</p>
       </div>
@@ -72,10 +93,7 @@
             src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80"
             alt="Acoustic guitar and songwriting notebook"
           />
-          <div class="slide-caption">
-            <span class="caption-badge">01 / ACOUSTIC</span>
-            <span>Acoustic Drafts &amp; Lyric Notebooks</span>
-          </div>
+          <div class="slide-caption">Acoustic Drafts &amp; Lyric Notebooks</div>
         </div>
 
         <div class="slide fade">
@@ -83,10 +101,7 @@
             src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80"
             alt="Music production studio console in moody lighting"
           />
-          <div class="slide-caption">
-            <span class="caption-badge">02 / STUDIO</span>
-            <span>Late-Night Melody &amp; Arrangement Sessions</span>
-          </div>
+          <div class="slide-caption">Late-Night Melody &amp; Arrangement Sessions</div>
         </div>
 
         <div class="slide fade">
@@ -94,36 +109,30 @@
             src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80"
             alt="DJ and live performance stage lights"
           />
-          <div class="slide-caption">
-            <span class="caption-badge">03 / LIVE VIBE</span>
-            <span>Stage Energy &amp; Soundscapes</span>
-          </div>
+          <div class="slide-caption">Stage Energy &amp; Soundscapes</div>
         </div>
       </div>
 
       <div class="dots-container" aria-label="Slide indicators">
-        <button type="button" class="dot" aria-label="Go to slide 1" onclick="jumpToSlide(0)"></button>
-        <button type="button" class="dot" aria-label="Go to slide 2" onclick="jumpToSlide(1)"></button>
-        <button type="button" class="dot" aria-label="Go to slide 3" onclick="jumpToSlide(2)"></button>
+        <button type="button" class="dot" aria-label="Slide 1" onclick="jumpToSlide(0)"></button>
+        <button type="button" class="dot" aria-label="Slide 2" onclick="jumpToSlide(1)"></button>
+        <button type="button" class="dot" aria-label="Slide 3" onclick="jumpToSlide(2)"></button>
       </div>
     </section>
 
     <!-- Profile Card Section -->
     <section id="profile" class="section-box">
       <div class="section-header">
-        <span class="section-tag">ARTIST IDENTITY</span>
         <h2>Artist &amp; Creator Profile</h2>
         <p>Meet the voice behind the melodies and lyrics.</p>
       </div>
 
       <div class="profile-card">
-        <div class="avatar-ring">
-          <img
-            src="creatorprofile.jpeg"
-            alt="Hema Vibezz profile portrait"
-            class="profile-avatar"
-          />
-        </div>
+        <img
+          src="creatorprofile.jpeg"
+          alt="Hema Vibezz profile portrait"
+          class="profile-avatar"
+        />
         <h3 class="profile-name">Hema Vibezz</h3>
         <p class="profile-role">Songwriter &bull; Vocalist &bull; Creative Storyteller</p>
         <p class="profile-bio">
@@ -146,18 +155,14 @@
     <!-- Progress Bar Section -->
     <section id="progress" class="section-box">
       <div class="section-header">
-        <span class="section-tag">MILESTONE TRACKER</span>
         <h2>EP &amp; Skill Progress</h2>
-        <p>Tracking current songwriting milestones, mixes, and creative skills.</p>
+        <p>Tracking current songwriting milestones and creative skills.</p>
       </div>
 
       <div class="progress-wrapper">
         <div class="progress-item">
           <div class="progress-label">
-            <div>
-              <span class="progress-title">Debut EP Production</span>
-              <span class="progress-meta">4 of 5 tracks arranged</span>
-            </div>
+            <span>Debut EP Production</span>
             <span class="progress-percent" data-target="78">0%</span>
           </div>
           <div class="progress-track">
@@ -167,10 +172,7 @@
 
         <div class="progress-item">
           <div class="progress-label">
-            <div>
-              <span class="progress-title">Lyric Writing &amp; Hooks</span>
-              <span class="progress-meta">Chorus drafts &amp; vocal melodies</span>
-            </div>
+            <span>Lyric Writing &amp; Hooks</span>
             <span class="progress-percent" data-target="90">0%</span>
           </div>
           <div class="progress-track">
@@ -180,10 +182,7 @@
 
         <div class="progress-item">
           <div class="progress-label">
-            <div>
-              <span class="progress-title">Front-End Web Design</span>
-              <span class="progress-meta">Custom studio UI &amp; interactive layouts</span>
-            </div>
+            <span>Front-End Web Design</span>
             <span class="progress-percent" data-target="85">0%</span>
           </div>
           <div class="progress-track">
@@ -191,31 +190,15 @@
           </div>
         </div>
 
-        <div class="progress-item">
-          <div class="progress-label">
-            <div>
-              <span class="progress-title">Vocal Mixing &amp; Atmos Polish</span>
-              <span class="progress-meta">Reverb &amp; late-night clarity</span>
-            </div>
-            <span class="progress-percent" data-target="64">0%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" data-target="64"></div>
-          </div>
-        </div>
-
-        <div class="progress-actions">
-          <button type="button" id="replay-progress-btn" class="btn-secondary">
-            <i class="fa-solid fa-rotate-right"></i> Replay Progress Animation
-          </button>
-        </div>
+        <button type="button" id="replay-progress-btn" class="btn-secondary">
+          Replay Progress Animation
+        </button>
       </div>
     </section>
 
-    <!-- Collapsible FAQ Section -->
+    <!-- Collapsible Section (FAQs) -->
     <section id="faq" class="section-box">
       <div class="section-header">
-        <span class="section-tag">STUDIO NOTES</span>
         <h2>Frequently Asked Questions</h2>
         <p>Click any question below to expand or collapse the answer.</p>
       </div>
@@ -266,7 +249,6 @@
     <section id="join" class="form-image-section">
       <div class="form-overlay">
         <form id="signup-form" class="signup-card" novalidate>
-          <span class="section-tag">INNER CIRCLE</span>
           <h2>Join the Vibezz Circle</h2>
           <p class="form-subtitle">Get early song snippets, studio updates, and collab invites.</p>
 
@@ -296,7 +278,7 @@
     </section>
 
     <footer class="site-footer">
-      <p>&copy; 2026 Hema Vibezz. Crafted in blue &amp; purple.</p>
+      <p>&copy; 2026 Hema Vibezz.</p>
     </footer>
   </div>
 
