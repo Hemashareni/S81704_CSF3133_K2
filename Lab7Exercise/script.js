@@ -1,5 +1,5 @@
 // =========================================
-// 4. Automatic Slideshow Logic
+// 1. Automatic Slideshow Logic
 // =========================================
 let slideIndex = 0;
 let slideshowTimer = null;
@@ -14,7 +14,9 @@ function showSlides(index) {
   else if (index < 0) slideIndex = slides.length - 1;
   else slideIndex = index;
 
-  slides.forEach((slide) => (slide.style.display = "none"));
+  slides.forEach((slide) => {
+    slide.style.display = "none";
+  });
   dots.forEach((dot) => dot.classList.remove("active"));
 
   slides[slideIndex].style.display = "block";
@@ -35,28 +37,58 @@ function jumpToSlide(n) {
 }
 
 // =========================================
-// 6. Animated Progress Bars
+// 2. Animated Progress Bars (Bar + Counter)
 // =========================================
+const counterTimers = [];
+
+function animateCounter(el, target, duration = 1150) {
+  const startTime = performance.now();
+
+  function step(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const currentVal = Math.round(eased * target);
+    el.textContent = `${currentVal}%`;
+
+    if (progress < 1) {
+      const rafId = requestAnimationFrame(step);
+      counterTimers.push(rafId);
+    }
+  }
+
+  const rafId = requestAnimationFrame(step);
+  counterTimers.push(rafId);
+}
+
 function animateProgressBars() {
+  while (counterTimers.length) {
+    cancelAnimationFrame(counterTimers.pop());
+  }
+
   const fills = document.querySelectorAll(".progress-fill");
   const labels = document.querySelectorAll(".progress-percent");
 
   fills.forEach((fill, idx) => {
     const target = Number(fill.getAttribute("data-target")) || 0;
+    fill.style.transition = "none";
     fill.style.width = "0%";
     if (labels[idx]) labels[idx].textContent = "0%";
 
     requestAnimationFrame(() => {
-      setTimeout(() => {
+      requestAnimationFrame(() => {
+        fill.style.transition = "width 1.15s cubic-bezier(0.22, 1, 0.36, 1)";
         fill.style.width = `${target}%`;
-        if (labels[idx]) labels[idx].textContent = `${target}%`;
-      }, 120);
+        if (labels[idx]) {
+          animateCounter(labels[idx], target, 1150);
+        }
+      });
     });
   });
 }
 
 // =========================================
-// 7. Collapsible FAQ Sections
+// 3. Collapsible FAQ Sections
 // =========================================
 function initCollapsibles() {
   const buttons = document.querySelectorAll(".collapsible-btn");
@@ -82,7 +114,7 @@ function initCollapsibles() {
 }
 
 // =========================================
-// 2. Sign-Up Form Validation & Feedback
+// 4. Sign-Up Form Validation & Feedback
 // =========================================
 function initSignupForm() {
   const form = document.getElementById("signup-form");
@@ -117,13 +149,20 @@ function initSignupForm() {
 }
 
 // =========================================
-// 3. Active Side Navigation Highlight on Scroll
+// 5. Scroll Spy & Top Reading Meter
 // =========================================
-function initScrollSpy() {
+function initScrollEffects() {
   const sections = document.querySelectorAll("header[id], section[id]");
   const navLinks = document.querySelectorAll(".nav-link");
+  const meterFill = document.getElementById("scroll-meter-fill");
 
   window.addEventListener("scroll", () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (meterFill && docHeight > 0) {
+      const pct = Math.min(Math.max((window.scrollY / docHeight) * 100, 0), 100);
+      meterFill.style.width = `${pct}%`;
+    }
+
     let currentId = "";
     const scrollPos = window.scrollY + 180;
 
@@ -152,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
   animateProgressBars();
   initCollapsibles();
   initSignupForm();
-  initScrollSpy();
+  initScrollEffects();
 
   const replayBtn = document.getElementById("replay-progress-btn");
   if (replayBtn) {
