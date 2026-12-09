@@ -37,35 +37,9 @@ function jumpToSlide(n) {
 }
 
 // =========================================
-// 2. Animated Progress Bars (Bar + Counter)
+// 2. Animated Progress Bars
 // =========================================
-const counterTimers = [];
-
-function animateCounter(el, target, duration = 1150) {
-  const startTime = performance.now();
-
-  function step(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const currentVal = Math.round(eased * target);
-    el.textContent = `${currentVal}%`;
-
-    if (progress < 1) {
-      const rafId = requestAnimationFrame(step);
-      counterTimers.push(rafId);
-    }
-  }
-
-  const rafId = requestAnimationFrame(step);
-  counterTimers.push(rafId);
-}
-
 function animateProgressBars() {
-  while (counterTimers.length) {
-    cancelAnimationFrame(counterTimers.pop());
-  }
-
   const fills = document.querySelectorAll(".progress-fill");
   const labels = document.querySelectorAll(".progress-percent");
 
@@ -76,13 +50,11 @@ function animateProgressBars() {
     if (labels[idx]) labels[idx].textContent = "0%";
 
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        fill.style.transition = "width 1.15s cubic-bezier(0.22, 1, 0.36, 1)";
+      setTimeout(() => {
+        fill.style.transition = "width 1.2s cubic-bezier(0.22, 1, 0.36, 1)";
         fill.style.width = `${target}%`;
-        if (labels[idx]) {
-          animateCounter(labels[idx], target, 1150);
-        }
-      });
+        if (labels[idx]) labels[idx].textContent = `${target}%`;
+      }, 120);
     });
   });
 }
@@ -149,20 +121,13 @@ function initSignupForm() {
 }
 
 // =========================================
-// 5. Scroll Spy & Top Reading Meter
+// 5. Active Side Navigation Highlight on Scroll
 // =========================================
-function initScrollEffects() {
+function initScrollSpy() {
   const sections = document.querySelectorAll("header[id], section[id]");
   const navLinks = document.querySelectorAll(".nav-link");
-  const meterFill = document.getElementById("scroll-meter-fill");
 
   window.addEventListener("scroll", () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (meterFill && docHeight > 0) {
-      const pct = Math.min(Math.max((window.scrollY / docHeight) * 100, 0), 100);
-      meterFill.style.width = `${pct}%`;
-    }
-
     let currentId = "";
     const scrollPos = window.scrollY + 180;
 
@@ -191,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
   animateProgressBars();
   initCollapsibles();
   initSignupForm();
-  initScrollEffects();
+  initScrollSpy();
 
   const replayBtn = document.getElementById("replay-progress-btn");
   if (replayBtn) {
