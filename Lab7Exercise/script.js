@@ -17,13 +17,18 @@ function showSlides(index) {
 
     slides.forEach((slide, i) => {
         slide.classList.toggle("active", i === slideIndex);
-        dots[i].classList.toggle("active", i === slideIndex);
+
+        if (dots[i]) {
+            dots[i].classList.toggle("active", i === slideIndex);
+        }
     });
 }
 
 function startSlideshow() {
 
     clearInterval(slideshowTimer);
+
+    if (slides.length === 0) return;
 
     showSlides(slideIndex);
 
@@ -117,50 +122,54 @@ faqButtons.forEach(button => {
 
 const signupForm = document.getElementById("signup-form");
 
-signupForm.addEventListener("submit", function(event) {
+if (signupForm) {
 
-    event.preventDefault();
+    signupForm.addEventListener("submit", function(event) {
 
-    const name = document.getElementById("full-name").value.trim();
+        event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+        const name = document.getElementById("full-name").value.trim();
 
-    const interest = document.getElementById("interest").value;
+        const email = document.getElementById("email").value.trim();
 
-    const feedback = document.getElementById("form-message");
+        const interest = document.getElementById("interest").value;
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const feedback = document.getElementById("form-message");
 
-    if (!name || !email) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        feedback.style.color = "#f87171";
+        if (!name || !email) {
+
+            feedback.style.color = "#f87171";
+
+            feedback.textContent =
+                "Please enter your name and email address.";
+
+            return;
+
+        }
+
+        if (!emailPattern.test(email)) {
+
+            feedback.style.color = "#f87171";
+
+            feedback.textContent =
+                "Please enter a valid email address.";
+
+            return;
+
+        }
+
+        feedback.style.color = "#ff9b70";
 
         feedback.textContent =
-            "Please enter your name and email address.";
+            `Welcome, ${name}! You selected ${interest}.`;
 
-        return;
+        signupForm.reset();
 
-    }
+    });
 
-    if (!emailPattern.test(email)) {
-
-        feedback.style.color = "#f87171";
-
-        feedback.textContent =
-            "Please enter a valid email address.";
-
-        return;
-
-    }
-
-    feedback.style.color = "#38bdf8";
-
-    feedback.textContent =
-        `Welcome, ${name}! You selected ${interest}.`;
-
-    signupForm.reset();
-
-});
+}
 
 
 // ===================================
@@ -215,5 +224,24 @@ document.addEventListener("DOMContentLoaded", () => {
     animateProgressBars();
 
     updateNavigation();
+
+});
+
+
+// ===================================
+// 7. PAUSE SLIDESHOW WHEN TAB IS HIDDEN
+// ===================================
+
+document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+
+        clearInterval(slideshowTimer);
+
+    } else {
+
+        startSlideshow();
+
+    }
 
 });
