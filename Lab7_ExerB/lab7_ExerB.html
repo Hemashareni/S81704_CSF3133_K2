@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KampusFit Club Membership</title>
+    <link rel="stylesheet" href="lab7_ExerB.css">
+</head>
+<body>
+    <!-- Fixed left side navigation bar -->
+    <nav class="sidenav" aria-label="Club sections">
+        <a href="#about">About</a>
+        <a href="#coach">Coach</a>
+        <a href="#join">Join</a>
+    </nav>
+
+    <!-- Main content wrapper shifted right so the fixed sidebar does not overlap -->
+    <div class="main-content">
+        <!-- Hero banner with centered semi-transparent text overlay -->
+        <header class="banner">
+            <img src="banner.jpeg" alt="KampusFit members training together">
+            <div class="banner-overlay">
+                <h1>KampusFit Club</h1>
+                <p>Stronger bodies, sharper focus, every single week.</p>
+            </div>
+        </header>
+
+        <!-- About section -->
+        <section id="about" class="section-container">
+            <h2>About KampusFit</h2>
+            <p>
+                KampusFit is a student-led fitness community built to help busy university students
+                stay active, build healthy habits, and train together in a supportive environment.
+            </p>
+            <p>
+                Whether you enjoy badminton rallies, morning conditioning, strength circuits, or
+                mobility sessions, our weekly workouts fit around class schedules.
+            </p>
+        </section>
+
+        <!-- Coach profile card section -->
+        <section id="coach" class="section-container">
+            <h2>Meet Your Coach</h2>
+            <article class="profile-card">
+                <img src="coach.jpeg" alt="Coach Andy" class="coach-photo">
+                <h3>Coach Andy</h3>
+                <p class="coach-title">Head Fitness &amp; Conditioning Coach</p>
+                <p class="coach-bio">
+                    Certified campus fitness trainer with 6 years of experience guiding beginners
+                    and student athletes in endurance, agility, and injury-smart training.
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </div>
+                <button type="button" id="contact-coach-btn" class="contact-btn">Contact</button>
+                <p id="contact-info" class="contact-info" aria-live="polite"></p>
+            </article>
+        </section>
+
+        <!-- Join section with sign-up form placed over a background image -->
+        <section id="join" class="section-container">
+            <h2>Join KampusFit</h2>
+
+            <!-- Dynamic completion progress bar above the form -->
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <span>Form Completion</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="form-progress-bar"></div>
+                </div>
+                <p id="ready-message" class="ready-message" aria-live="polite"></p>
+            </div>
+
+            <!-- Background image container with sign-up form -->
+            <div class="join-bg">
+                <form id="membership-form" class="signup-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="fullName" class="track-field" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" class="track-field" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="track-field" placeholder="01X-XXXXXXX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity">Preferred Activity</label>
+                        <select id="activity" name="activity" class="track-field" required>
+                            <option value="">-- Select an activity --</option>
+                            <option value="Badminton">Badminton</option>
+                            <option value="HIIT & Cardio">HIIT &amp; Cardio</option>
+                            <option value="Strength Training">Strength Training</option>
+                            <option value="Yoga & Mobility">Yoga &amp; Mobility</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Membership</button>
+                    <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="lab7_ExerB.js"></script>
+</body>
+</html>
