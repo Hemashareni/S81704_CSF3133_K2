@@ -1,0 +1,148 @@
+/* =========================================================
+   1. Theme Variables & Bootstrap 5 Overrides
+   ========================================================= */
+:root {
+  --bs-primary: #6D28D9;
+  --bs-primary-rgb: 109, 40, 217;
+  --bs-body-font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  --tech-nav: #5B21B6;
+  --tech-accent: #F59E0B;
+}
+
+/* =========================================================
+   2. Typography & Paragraph Spacing
+   ========================================================= */
+h1, h2, h3, .brand-heading, .section-title {
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.section-title {
+  color: #1E1B4B;
+  font-weight: 700;
+}
+
+.title-underline {
+  width: 56px;
+  height: 4px;
+  background-color: var(--tech-accent);
+  border-radius: 2px;
+}
+
+/* =========================================================
+   3. Navigation Bar & Active State
+   ========================================================= */
+.tech-navbar {
+  background-color: var(--tech-nav);
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.tech-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 2px solid transparent;
+}
+
+.tech-navbar .nav-link:hover,
+.tech-navbar .nav-link.active {
+  color: var(--tech-accent);
+  border-bottom-color: var(--tech-accent);
+}
+
+/* =========================================================
+   4. Hero Header Banner
+   ========================================================= */
+.hero-banner {
+  background-image: linear-gradient(135deg, #6D28D9 0%, #312E81 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-card-frame {
+  background-color: rgba(15, 23, 42, 0.35);
+}
+
+/* =========================================================
+   5. Product Cards & Hover Lift
+   ========================================================= */
+.card {
+  margin-bottom: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.product-img {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.product-thumb {
+  height: 165px;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-thumb-1 {
+  background-image: linear-gradient(135deg, #C4B5FD 0%, #7C3AED 100%);
+}
+
+.product-thumb-2 {
+  background-image: linear-gradient(135deg, #F59E0B 0%, #7C3AED 65%, #312E81 100%);
+}
+
+.product-thumb-3 {
+  background-image: linear-gradient(135deg, #93C5FD 0%, #1E1B4B 100%);
+}
+
+.price-text {
+  color: var(--bs-primary);
+}
+
+.btn-brand-accent {
+  background-color: var(--tech-accent);
+  color: #1E1B4B;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-brand-accent:hover,
+.btn-brand-accent:focus {
+  background-color: #D97706;
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   6. Contact Section & Footer Styling
+   ========================================================= */
+.contact-tint {
+  background-color: #F5F3FF;
+}
+
+.store-footer {
+  background-color: #212529;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--tech-accent);
+}
